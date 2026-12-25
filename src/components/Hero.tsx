@@ -1,16 +1,21 @@
-// ...existing code...
-import React from 'react';
+import { profile } from "../data/profile";
+import Frame from "./Frame";
 
-const Hero: React.FC = () => {
+function Hero() {
   return (
-    <section className="hero">
-      <div className="hero-body">
-        <div className="container">
-        </div>
+    <Frame id="top" labelledBy="name" className="frame-hero">
+      <h1 id="name" className="name">
+        <span>{profile.firstName}</span> <span className="text-red">{profile.lastName}</span>
+      </h1>
+      <div className="hero-foot">
+        <p className="max-w-[34ch] text-lead">{profile.intro}</p>
+        <nav aria-label="Main" className="flex gap-6">
+          <a className="link" href="#projects">Projects</a>
+          <a className="link" href="#contact">Contact</a>
+        </nav>
       </div>
-    </section>
+    </Frame>
   );
-};
+}
 
 export default Hero;
-// ...existing code...

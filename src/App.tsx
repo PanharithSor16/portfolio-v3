@@ -1,76 +1,29 @@
-// import { useState } from 'react'
-// import reactLogo from './assets/react.svg'
-// import viteLogo from '/vite.svg'
-// import { kMaxLength } from 'buffer'
-import './App.css'
+import Contact from "./components/Contact";
+import Frame from "./components/Frame";
+import Hero from "./components/Hero";
+import ProjectFrame from "./components/ProjectFrame";
+import Reel from "./components/Reel";
+import { projects } from "./data/Projects";
 
 function App() {
   return (
-    <>
-    <div className=' w-fit fixed top-0 left-20 font-semibold text-3xl right-0 -ml -5 mt-2'>
-      <span className=' ballet  bg-black text-blue-50 p-2'>Sor</span>
-      <span className=' ballet bg-black text-red-400 p-2'>Panharith</span>
-    </div>
-   <div className=' mt-5 grid-cols-1'>
-    
-     <div
-      style={{
-        display: "flex",
-        gridTemplateColumns: `repeat(${1}, 50px)`,
-      }}
-     className=' w-fit fixed top-0 left-0 right-0 -ml -5 mt-10'
-      // className=' flex top-5'
-    >
-      {Array.from({ length: 50 }).map((_, index) => (
-        <div
-          key={index}
-          style={{
-            width: 30,
-            height: 35,
-            margin: 10,
-            backgroundColor: "grey",
-      borderRadius: 10,
-      opacity: 0,
-      animation: `fadeIn 0.4s ease forwards`,
-      animationDelay: `${index * 0.08}s`,
-          }}
+    <Reel>
+      <Hero />
+      {projects.map((project, index) => (
+        <ProjectFrame
+          key={project.id}
+          project={project}
+          id={index === 0 ? "projects" : undefined}
         />
       ))}
-    </div>
-
-     <div
-      style={{
-        display: "flex",
-        gridTemplateColumns: `repeat(${1}, 50px)`,
-      }}
-     className=' w-fit fixed bottom-0 left-0 right-0 -ml-5 mb-2'
-      // className=' flex top-5'
-
-    >
-      {Array.from({ length: 50 }).map((_, index) => (
-        <div
-          key={index}
-          style={{
-            width: 30,
-            height: 35,
-            margin: 10,
-            backgroundColor: "grey",
-            borderRadius: 10,
-      opacity: 0,
-      animation: `fadeIn 0.4s ease forwards`,
-      animationDelay: `${index * 0.08}s`,
-          }}
-        />
-      ))}
-    </div>
-    <div>
-      
-    </div>
-    </div>
-    
-    </>
-  )
+      {/* Placeholder. Delete this frame once the project list is filled in. */}
+      <Frame labelledBy="blank-title" className="frame-blank">
+        <h2 id="blank-title" className="text-title">Unexposed frame</h2>
+        <p className="text-lead">The next project goes here.</p>
+      </Frame>
+      <Contact />
+    </Reel>
+  );
 }
 
-
-export default App
+export default App;
