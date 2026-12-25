@@ -1,39 +1,26 @@
-import apiImage from "/src/assets/api.png";
+import portfolioImage from "../assets/portfolio.jpg";
 
-export const Projects = [
+export type Project = {
+  id: number;
+  title: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  /** Live site. Leave empty to hide the link. */
+  link: string;
+  /** Source code. Leave empty to hide the link. */
+  github: string;
+};
+
+export const projects: Project[] = [
   {
-    id: 1,  
-    title: "Portfolio Website",
+    id: 1,
+    title: "Portfolio website",
     description:
-      "A personal portfolio website to showcase my projects and skills.",
-    image: apiImage,
+      "The site you are looking at. It is built with React, TypeScript, Vite and Tailwind CSS.",
+    image: portfolioImage,
+    imageAlt: "The opening frame of this website, with the name Sor Panharith in script lettering",
     link: "",
-    github: ""
-
+    github: "https://github.com/PanharithSor16/portfolio-v3",
   },
-  {
-    id: 2,
-    title: "jart Jartng",
-    description:
-      "A personal portfolio website to showcase my projects and skills.",
-    image: apiImage,
-    link: "",
-    github: ""
-  }, {
-    id: 3,
-    title: "jart Jartng",
-    description:
-      "A personal portfolio website to showcase my projects and skills.",
-    image: apiImage,
-    link: "",
-    github: ""
-  }, {
-    id: 4,
-    title: "jart Jartng",
-    description:
-      "A personal portfolio website to showcase my projects and skills.",
-    image: apiImage,
-    link: "",
-    github: ""
-  }, 
 ];
