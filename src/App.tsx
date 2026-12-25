@@ -24,14 +24,13 @@ function App() {
       {Array.from({ length: 50 }).map((_, index) => (
         <div
           key={index}
+          className='motion-safe:animate-fade-in'
           style={{
             width: 30,
             height: 35,
             margin: 10,
             backgroundColor: "grey",
       borderRadius: 10,
-      opacity: 0,
-      animation: `fadeIn 0.4s ease forwards`,
       animationDelay: `${index * 0.08}s`,
           }}
         />
@@ -50,14 +49,13 @@ function App() {
       {Array.from({ length: 50 }).map((_, index) => (
         <div
           key={index}
+          className='motion-safe:animate-fade-in'
           style={{
             width: 30,
             height: 35,
             margin: 10,
             backgroundColor: "grey",
             borderRadius: 10,
-      opacity: 0,
-      animation: `fadeIn 0.4s ease forwards`,
       animationDelay: `${index * 0.08}s`,
           }}
         />
