@@ -2,7 +2,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 /** Must match the horizontal-film media query in index.css. */
 const SIDEWAYS =
-  "(min-width: 900px) and (min-aspect-ratio: 5/4) and (min-height: 480px) and (prefers-reduced-motion: no-preference)";
+  "(min-width: 900px) and (min-aspect-ratio: 5/4) and (min-height: 600px) and (prefers-reduced-motion: no-preference)";
 
 /**
  * The strip of film. On wide screens it is pinned, and scrolling down winds it sideways.
@@ -32,7 +32,8 @@ function Reel({ children }: { children: ReactNode }) {
     };
 
     const windTo = (frame: HTMLElement, behavior: ScrollBehavior) => {
-      const margin = (document.documentElement.clientWidth - frame.offsetWidth) / 2;
+      // Centre the frame, or show its start if it is wider than the screen.
+      const margin = Math.max(24, (document.documentElement.clientWidth - frame.offsetWidth) / 2);
       window.scrollTo({ top: frame.offsetLeft - margin, behavior });
     };
 

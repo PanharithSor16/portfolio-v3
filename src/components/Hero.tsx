@@ -9,7 +9,9 @@ function Hero() {
       </h1>
       <div className="hero-foot">
         <p className="max-w-[34ch] text-lead">{profile.intro}</p>
-        <nav aria-label="Main" className="flex gap-6">
+        <nav aria-label="Main" className="flex flex-wrap gap-x-6 gap-y-2">
+          <a className="link" href="#about">About</a>
+          <a className="link" href="#experience">Experience</a>
           <a className="link" href="#projects">Projects</a>
           <a className="link" href="#contact">Contact</a>
         </nav>
