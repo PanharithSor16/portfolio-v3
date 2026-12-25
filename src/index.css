@@ -10,6 +10,10 @@
   --color-light: #e9f0f7;
   --color-red: #f87171;
   --color-ink: #0d1424;
+  /* Close to the photographic negatives of the red and the film. */
+  --color-teal: #1a9c9a;
+  --color-sand: #e5cf95;
+  --color-blue: #44527c;
 
   --text-lead: clamp(1.125rem, 0.95rem + 0.55vw, 1.5rem);
   --text-lead--line-height: 1.4;
@@ -30,6 +34,11 @@
     outline: 3px solid currentColor;
     outline-offset: 4px;
     border-radius: 2px;
+  }
+
+  h2,
+  p {
+    text-wrap: pretty;
   }
 
   section:focus {
@@ -78,6 +87,7 @@
   }
 
   .name,
+  .lettered-title,
   .contact-title {
     font-family: var(--font-script);
     font-weight: 400;
@@ -119,12 +129,100 @@
     padding: var(--pad);
   }
 
-  .frame-blank {
-    min-height: 60vw;
-    justify-content: center;
-    gap: 0.5rem;
+  .frame-about {
+    gap: 2.5rem;
     padding: var(--pad);
-    background: #44527c;
+    background: var(--color-light);
+    color: var(--color-ink);
+  }
+
+  .about-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .skills {
+    display: grid;
+    align-content: space-between;
+    gap: 1rem;
+  }
+
+  .skills dt {
+    margin-bottom: 0.25rem;
+  }
+
+  .skills dd {
+    --logo: 1.5em;
+    font-size: var(--text-lead);
+    line-height: 1.5;
+  }
+
+  .tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem 1.125em;
+    font-weight: 600;
+  }
+
+  .tech-list li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    white-space: nowrap;
+  }
+
+  .tech-list svg {
+    flex: none;
+    width: var(--logo, 1.35em);
+    height: var(--logo, 1.35em);
+    fill: currentColor;
+  }
+
+  .tech-list svg[data-wordmark] {
+    width: calc(var(--logo, 1.35em) * 1.8);
+  }
+
+  .frame-experience {
+    justify-content: flex-start;
+    gap: 1.5rem;
+    padding: var(--pad);
+    background: var(--color-teal);
+    color: var(--color-ink);
+  }
+
+  .timeline {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .year {
+    display: none;
+  }
+
+  .job-text {
+    max-width: 60ch;
+  }
+
+  .frame-lettered {
+    min-height: min(100vw, 30rem);
+    gap: 2rem;
+    padding: var(--pad);
+  }
+
+  .tone-sand {
+    background: var(--color-sand);
+    color: var(--color-ink);
+  }
+
+  .tone-blue {
+    background: var(--color-blue);
+  }
+
+  .lettered-title {
+    font-size: min(17vw, 8rem);
+    line-height: 1.2;
   }
 
   .frame-contact {
@@ -163,7 +261,7 @@
   }
 
   /* Wide screens: the film turns on its side. Reel.tsx uses the same query. */
-  @media (min-width: 900px) and (min-aspect-ratio: 5/4) and (min-height: 480px) and (prefers-reduced-motion: no-preference) {
+  @media (min-width: 900px) and (min-aspect-ratio: 5/4) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
     .gate {
       position: sticky;
       top: 0;
@@ -207,7 +305,8 @@
       padding: 0 24px;
     }
 
-    .frame {
+    .frame,
+    .frame-lettered {
       flex: none;
       width: var(--frame-width);
       height: var(--frame-height);
@@ -239,8 +338,91 @@
       padding-block: 1.75rem;
     }
 
-    .frame-blank {
-      width: calc(var(--frame-height) * 0.9);
+    .frame-about {
+      /* Sized to the frame, so the text still fits on short screens. */
+      --text-title: min(2.75rem, calc(var(--frame-width) * 0.036));
+      --text-lead: min(1.5rem, calc(var(--frame-width) * 0.023));
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      gap: calc(1.5 * var(--pad));
+    }
+
+    .skills {
+      gap: 0.375rem;
+    }
+
+    .skills > div {
+      display: grid;
+      grid-template-columns: 6.5rem 1fr;
+    }
+
+    /* The same line height as the skills beside it. */
+    .skills dt {
+      line-height: calc(var(--text-lead) * 1.5);
+    }
+
+    .about-text {
+      gap: clamp(0.75rem, 2vh, 1.25rem);
+    }
+
+    .about-school {
+      margin-top: auto;
+    }
+
+    /* A panorama. Its length is time: every month is equally wide. */
+    .frame-experience {
+      --month: max(34px, calc(var(--frame-height) * 0.045));
+      width: max-content;
+      gap: clamp(0.5rem, 2.5vh, 1.5rem);
+    }
+
+    .timeline {
+      flex: 1;
+      grid-template-columns: repeat(var(--months), var(--month));
+      grid-template-rows: auto 1fr 1fr;
+      gap: clamp(0.5rem, 2vh, 1.25rem) 0;
+    }
+
+    .year {
+      display: block;
+      grid-area: 1 / var(--start);
+      width: 0;
+      font-weight: 600;
+    }
+
+    .job {
+      grid-area: var(--row) / var(--start) / auto / span var(--length);
+    }
+
+    .job::before {
+      content: "";
+      display: block;
+      height: clamp(14px, calc(var(--frame-height) * 0.045 - 8px), 40px);
+      margin-bottom: 0.5rem;
+      border-radius: 4px;
+      background: var(--color-ink);
+    }
+
+    /* The current job is still being exposed, so its bar runs off the frame. */
+    .job[data-current="true"]::before {
+      margin-right: calc(-1 * var(--pad));
+      border-radius: 4px 0 0 4px;
+      background: var(--color-light);
+    }
+
+    .job-text {
+      width: max(100%, 40rem);
+      max-width: 40rem;
+    }
+
+    /* One line, which keeps the two rows of jobs short. */
+    .job .tech-list {
+      width: max-content;
+      max-width: 54rem;
+    }
+
+    .lettered-title {
+      font-size: calc(var(--frame-width) * 0.2);
     }
   }
 }

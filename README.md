@@ -15,6 +15,7 @@ npm run dev
 
 ## Change the content
 
-- `src/data/profile.ts` holds your name, intro, GitHub link and email address. The email link stays hidden while the address is empty.
-- `src/data/Projects.ts` holds the projects. Each entry becomes one frame. Put its image in `src/assets`.
-- `src/App.tsx` has a blank placeholder frame. Delete it once your projects are in.
+- `src/data/profile.ts` holds your name, intro, about text, education, skills, links and email address. The email link stays hidden while the address is empty.
+- `src/data/experience.ts` holds your jobs, newest first. The dates set where each job sits on the timeline and how long its bar is.
+- `src/data/tech.ts` holds the technology logos. Add one here before you name a new technology in the other files.
+- `src/data/Projects.ts` holds the projects. Each entry becomes one frame. Put its image in `src/assets`, or leave the image out and pick a `tone` to show the title in script lettering.
